@@ -1,0 +1,54 @@
+{
+  "name": "web3-honeypot-extension",
+  "version": "1.0.0",
+  "description": "Browser extension (Chrome + Firefox, MV3) that emulates Web3 wallets to detect and log websites that try to reach them.",
+  "private": true,
+  "license": "Apache-2.0",
+  "author": "Censync",
+  "homepage": "https://github.com/censync/web3-honeypot-extension#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/censync/web3-honeypot-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/censync/web3-honeypot-extension/issues"
+  },
+  "scripts": {
+    "build": "ts-node -T build.ts --firefox --chrome",
+    "build:firefox": "ts-node -T build.ts --firefox",
+    "build:chrome": "ts-node -T build.ts --chrome",
+    "watch:firefox": "ts-node -T build.ts --firefox --watch --dev",
+    "watch:chrome": "ts-node -T build.ts --chrome --watch --dev",
+    "run:firefox": "web-ext run -s dist/dist-firefox",
+    "run:chrome": "web-ext run -s dist/dist-chrome -t chromium",
+    "lint": "eslint --max-warnings=0 . && prettier --check .",
+    "lint:fix": "eslint --fix . && prettier --write .",
+    "lint:ext": "web-ext lint -s dist/dist-firefox --warnings-as-errors",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "ts-node -T tests/index.ts",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run lint:ext",
+    "package": "npm run check && ts-node -T scripts/package.ts"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "dependencies": {
+    "webextension-polyfill": "^0.12.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.8",
+    "@types/webextension-polyfill": "^0.12.6",
+    "chokidar": "^3.5.3",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^16.5.0",
+    "prettier": "^3.10.3",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9",
+    "typescript-eslint": "^8.76.0",
+    "web-ext": "^10.10.0"
+  }
+}

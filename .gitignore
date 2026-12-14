@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output and packaged releases
+dist/
+web-ext-artifacts/
+
+# Logs and caches
+*.log
+npm-debug.log*
+.eslintcache
+*.tsbuildinfo
+coverage/
+
+# Signing keys and secrets
+*.pem
+.env
+.env.*
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

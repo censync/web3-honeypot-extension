@@ -1,0 +1,218 @@
+/*
+ * Shared styles for the popup and options pages: theme tokens plus the common
+ * components. Colors are CSS custom properties keyed off `data-theme` on <html>
+ * (set by src/ui/theme.ts). `light` and `dark` are explicit; `system` follows
+ * the OS via prefers-color-scheme. Page-specific layout lives in popup.css /
+ * options.css.
+ */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --fg-subtle: #666666;
+  --fg-muted: #888888;
+  --fg-faint: #999999;
+  --border: #eeeeee;
+  --border-row: #f2f2f2;
+  --accent: #c62828;
+  --btn-bg: #fafafa;
+  --btn-bg-hover: #f0f0f0;
+  --btn-border: #cccccc;
+  --input-bg: #ffffff;
+  --input-border: #cccccc;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #16181c;
+  --fg: #e6e7e9;
+  --fg-subtle: #b3b8bf;
+  --fg-muted: #8a9099;
+  --fg-faint: #6b7178;
+  --border: #2a2e34;
+  --border-row: #23262b;
+  --accent: #ff6b6b;
+  --btn-bg: #21252b;
+  --btn-bg-hover: #2a2f36;
+  --btn-border: #3a3f47;
+  --input-bg: #1b1e23;
+  --input-border: #3a3f47;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] {
+    color-scheme: dark;
+    --bg: #16181c;
+    --fg: #e6e7e9;
+    --fg-subtle: #b3b8bf;
+    --fg-muted: #8a9099;
+    --fg-faint: #6b7178;
+    --border: #2a2e34;
+    --border-row: #23262b;
+    --accent: #ff6b6b;
+    --btn-bg: #21252b;
+    --btn-bg-hover: #2a2f36;
+    --btn-border: #3a3f47;
+    --input-bg: #1b1e23;
+    --input-border: #3a3f47;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font:
+    13px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.row--between {
+  justify-content: space-between;
+}
+
+.list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-row);
+}
+
+.host {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+
+.empty {
+  color: var(--fg-faint);
+}
+
+h3 {
+  margin: 14px 0 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.field {
+  margin-bottom: 4px;
+}
+
+/* Stacked sub-fields (e.g. the per-network fake accounts) need breathing room. */
+.field .field {
+  margin-bottom: 10px;
+}
+
+.hint {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--fg-muted);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+.radios {
+  display: flex;
+  gap: 16px;
+}
+
+.radio,
+.row label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 7px;
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  background: var(--input-bg);
+  color: var(--fg);
+  font: inherit;
+}
+
+.input--mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.input--invalid {
+  border-color: var(--accent);
+}
+
+.error {
+  min-height: 14px;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.btn {
+  padding: 5px 9px;
+  border: 1px solid var(--btn-border);
+  border-radius: 4px;
+  background: var(--btn-bg);
+  font: inherit;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--btn-bg-hover);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn--small {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.btn--icon {
+  padding: 2px 7px;
+  line-height: 1;
+}
+
+.btn--add {
+  width: 100%;
+  margin-top: 6px;
+}

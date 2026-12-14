@@ -1,0 +1,153 @@
+/* Options page layout: a centered, readable column (full browser tab). */
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 18px 48px;
+}
+
+.page-title {
+  margin: 0 0 2px;
+  font-size: 18px;
+}
+
+.page-subtitle {
+  margin: 0 0 20px;
+  color: var(--fg-muted);
+}
+
+.section {
+  margin-bottom: 22px;
+}
+
+/* Tab bar (Activity / Settings). */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  padding: 7px 14px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--fg-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--fg);
+}
+
+.tab--active {
+  color: var(--fg);
+  border-bottom-color: var(--accent);
+  font-weight: 500;
+}
+
+/* Per-request-kind breakdown chips under each host. */
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.chip {
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--btn-bg);
+  font-size: 11px;
+  color: var(--fg-subtle);
+  white-space: nowrap;
+}
+
+/* Draw the eye to the high-risk operations. */
+.chip--signature,
+.chip--transaction {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* The whitelist can hold hundreds of hosts; keep it scrollable in place. */
+.list--scroll {
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+/* Whitelist: a single scroll area holding the Custom then Default groups. */
+.wl {
+  max-height: 320px;
+  margin-top: 6px;
+  overflow-y: auto;
+}
+
+.wl-group + .wl-group {
+  margin-top: 10px;
+}
+
+.wl-group-title {
+  margin: 6px 0 2px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fg-muted);
+}
+
+.wl-item {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border-row);
+}
+
+.wl-item--custom {
+  cursor: pointer;
+}
+
+.wl-item--custom:hover,
+.wl-item--selected {
+  background: var(--btn-bg);
+}
+
+.wl-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+/* Origin badge. */
+.tag {
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+
+.tag--custom {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Confirmation for an in-page banner "Add to whitelist…" request. */
+.trust-prompt {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+}
+
+.trust-prompt p {
+  margin: 0 0 10px;
+  word-break: break-word;
+}
+
+.trust-prompt .row {
+  gap: 8px;
+}
